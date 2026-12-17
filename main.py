@@ -9,6 +9,11 @@ import os
 import shutil
 from pathlib import Path
 
+# Composition note: the crooked latte-art heart is the first-glance
+# joke — it instantly shows the owl is half-asleep on the job, while
+# the centered owl and cup keep the thumbnail readable at small size.
+# Artwork itself is unchanged; this script only copies it byte for byte.
+
 
 def main() -> None:
     source = Path(__file__).resolve().parent / "artwork.png"
