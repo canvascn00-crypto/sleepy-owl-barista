@@ -15,6 +15,9 @@ def main() -> None:
     data = source.read_bytes()
     assert data[:8] == b"\x89PNG\r\n\x1a\n"
     assert len(data) <= 1024 * 1024
+    # Gate: IHDR width/height must be exactly 1024x1024.
+    assert int.from_bytes(data[16:20], "big") == 1024
+    assert int.from_bytes(data[20:24], "big") == 1024
     output = Path("/output/entry.png")
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("wb") as fh:
